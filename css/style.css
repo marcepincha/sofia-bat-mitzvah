@@ -573,6 +573,8 @@ img { display: block; max-width: 100%; height: auto; }
 .photo-frame-gallery {
   position: relative;
   display: flex;
+  flex-direction: column;
+  align-items: center;
   width: 100%;
   justify-content: center;
   transition: transform 0.4s ease;
@@ -596,11 +598,23 @@ img { display: block; max-width: 100%; height: auto; }
 
 .photo-caption {
   text-align: center;
-  font-size: 0.75rem;
-  color: rgba(240, 228, 204, 0.5);
-  margin-top: 0.6rem;
+  width: min(100%, 48rem);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: rgba(240, 228, 204, 0.82);
+  margin: 0.75rem auto 0;
+  padding: 0 0.5rem;
   font-style: italic;
   letter-spacing: 0.05em;
+  overflow-wrap: anywhere;
+}
+
+.photo-caption span {
+  display: inline;
+}
+
+.photo-caption span + span::before {
+  content: " · ";
 }
 
 .photo-carousel-controls {
@@ -643,6 +657,7 @@ img { display: block; max-width: 100%; height: auto; }
   flex-direction: column;
   gap: 1rem;
   padding: 2rem;
+  overflow-y: auto;
 }
 
 #lightbox.open {
@@ -662,6 +677,10 @@ img { display: block; max-width: 100%; height: auto; }
   color: var(--color-gold);
   font-style: italic;
   font-size: 0.9rem;
+  line-height: 1.5;
+  max-width: min(90vw, 48rem);
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 #lightbox-close {
@@ -915,7 +934,39 @@ footer {
   .text-block { padding: 1.5rem; }
 
   .gallery-item { padding: 0 0.25rem; }
-  .photo-frame-gallery img { max-height: 55vh; }
+  .photo-carousel {
+    padding-inline: 0.25rem;
+  }
+  .photo-frame-gallery img {
+    max-height: 48vh;
+    border-width: 6px;
+  }
+  .photo-caption {
+    margin-top: 0.65rem;
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+  .photo-caption span {
+    display: block;
+  }
+  .photo-caption span + span::before {
+    content: none;
+  }
+  .photo-carousel-controls {
+    gap: 1rem;
+  }
+  #lightbox {
+    justify-content: flex-start;
+    padding: 4.5rem 1rem 1.25rem;
+  }
+  #lightbox-img {
+    max-height: 58vh;
+  }
+  #lightbox-caption {
+    max-height: 22vh;
+    overflow-y: auto;
+    font-size: 0.82rem;
+  }
 
   .lang-tabs { gap: 0.3rem; }
   .lang-tab { padding: 0.4rem 0.8rem; font-size: 0.8rem; }

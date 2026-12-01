@@ -223,9 +223,13 @@ function renderPhotoDescription(item, descriptions) {
 
   caption.replaceChildren();
   values.forEach((value, index) => {
-    if (index > 0) caption.append(document.createTextNode(' · '));
     const span = document.createElement('span');
     span.textContent = value;
+    if (index === 2) {
+      span.className = 'hebrew';
+      span.dir = 'rtl';
+      span.lang = 'he';
+    }
     caption.append(span);
   });
 }
